@@ -1,85 +1,222 @@
-let tasks = [];
+function addTask(){
 
-// Load tasks when page opens
-window.onload = function () {
-    let saved = localStorage.getItem("tasks");
-    if (saved) {
-        tasks = JSON.parse(saved);
-        displayTasks();
-    }
-};
+    let taskInput = document.getElementById("taskInput");
+    let taskDate = document.getElementById("taskDate");
+    let taskTime = document.getElementById("taskTime");
+    let priority = document.getElementById("priority");
+    let taskList = document.getElementById("taskList");
 
-function addTask() {
-    let input = document.getElementById("taskInput");
-    let date = document.getElementById("taskDate");
-    let time = document.getElementById("taskTime");
-    let priority = document.getElementById("priority").value;
+    /* Validation */
+    if(taskInput.value === ""){
 
-    let task = input.value;
-    let taskDate = date.value;
-    let taskTime = time.value;
+        alert("Please enter a task");
 
-    if (task === "") {
-        alert("Enter a task!");
         return;
     }
 
-    let taskObj = {
-        text: task,
-        date: taskDate,
-        time: taskTime,
-        priority: priority
-    };
+    /* Create Task Card */
+    let li = document.createElement("li");
 
-    tasks.push(taskObj);
-    localStorage.setItem("tasks", JSON.stringify(tasks));
+    /* Important Task */
+    if(priority.value === "Important"){
+        li.classList.add("important");
+    }
 
-    displayTasks();
+    li.innerHTML = `
+        <div>
 
-    input.value = "";
-    date.value = "";
-    time.value = "";
+            <strong>${taskInput.value}</strong><br>
+
+            📅 ${taskDate.value}
+            ⏰ ${taskTime.value}<br>
+
+            Priority: ${priority.value}
+
+        </div>
+
+        <span class="delete-btn"
+        onclick="deleteTask(this)">
+            ×
+        </span>
+    `;
+
+    taskList.appendChild(li);
+
+    /* Clear Inputs */
+    taskInput.value = "";
+    taskDate.value = "";
+    taskTime.value = "";
 }
-    let taskObj = {
-    text: task,
-    date: taskDate,
-    time: taskTime,
-    priority: priority
-};
 
-    tasks.push(taskObj);
-    localStorage.setItem("tasks", JSON.stringify(tasks));
+/* Delete Task */
+function deleteTask(button){
 
-    displayTasks();
+    button.parentElement.remove();
+}
 
-    input.value = "";
-    date.value = "";
-    time.value = "";
+/* Open Study Hours Popup */
+function askStudyHours(){
 
+    let tasks = document.querySelectorAll(
+        "#taskList li"
+    );
 
-function displayTasks() {
-    let list = document.getElementById("taskList");
-    list.innerHTML = "";
+    if(tasks.length === 0){
 
-    tasks.forEach((t, index) => {
-        let li = document.createElement("li");
+        alert("Please add tasks first!");
 
-        li.textContent = `${t.text} | ${t.date} | ${t.time} | ${t.priority}`;
+        return;
+    }
 
-        // 🎨 COLOR LOGIC
-        if (t.priority === "Important") {
-            li.style.background = "#ffcccc";
-        } else {
-            li.style.background = "#ccffcc";
-        }
+    document.getElementById(
+        "studyPopup"
+    ).style.display = "flex";
+}
 
-        // 🗑 DELETE
-        li.addEventListener("click", function () {
-            tasks.splice(index, 1);
-            localStorage.setItem("tasks", JSON.stringify(tasks));
-            displayTasks();
+/* Submit Study Hours */
+function submitStudyHours(){
+
+    let hours = document.getElementById(
+        "studyHoursInput"
+    ).value;
+
+    if(hours === ""){
+
+        alert("Please enter study hours");
+
+        return;
+    }
+
+    /* Close Study Popup */
+    document.getElementById(
+        "studyPopup"
+    ).style.display = "none";
+
+    /* Generate Schedule */
+    generateSchedule(hours);
+}
+
+/* Celebration Popup */
+function showSuccessPopup(){
+
+    let popup = document.getElementById(
+        "successPopup"
+    );
+
+    popup.style.display = "flex";
+
+    /* Auto Close After 3 Seconds */
+    setTimeout(() => {
+
+        popup.style.display = "none";
+
+    }, 3000);
+}
+
+/* Generate Smart Schedule */
+function generateSchedule(hours){
+
+    let tasks = document.querySelectorAll(
+        "#taskList li"
+    );
+
+    let totalWeight = 0;
+
+    let taskData = [];
+
+    /* Calculate Weights */
+    tasks.forEach((task) => {
+
+        let text = task.innerText;
+
+        let priority = text.includes(
+            "Important"
+        )
+            ? "Important"
+            : "Normal";
+
+        let weight = priority === "Important"
+            ? 2
+            : 1;
+
+        totalWeight += weight;
+
+        let taskName = task.querySelector(
+            "strong"
+        ).innerText;
+
+        taskData.push({
+
+            name: taskName,
+
+            priority: priority,
+
+            weight: weight
         });
-
-        list.appendChild(li);
     });
+
+    /* Output */
+    let output = `
+        <h3>📚 Your Smart Schedule</h3>
+    `;
+
+    taskData.forEach((task) => {
+
+        let studyTime = (
+
+            (task.weight / totalWeight)
+
+            * hours
+
+        ).toFixed(1);
+
+        output += `
+            <div style="
+                background:#ffffff;
+                padding:15px;
+                margin-top:12px;
+                border-radius:12px;
+            ">
+
+                <strong>${task.name}</strong><br>
+
+                Priority: ${task.priority}<br>
+
+                ⏳ Study Time:
+                <strong>${studyTime} hrs</strong>
+
+            </div>
+        `;
+    });
+
+    /* Show Schedule */
+    document.getElementById(
+        "scheduleOutput"
+    ).innerHTML = output;
+
+    /* Show Celebration Popup */
+    showSuccessPopup();
+}
+
+/* Dark / Light Mode */
+function toggleTheme(){
+
+    document.body.classList.toggle(
+        "dark-mode"
+    );
+
+    let button = document.getElementById(
+        "themeToggle"
+    );
+
+    if(document.body.classList.contains(
+        "dark-mode"
+    )){
+
+        button.innerHTML = "☀️";
+    }
+    else{
+
+        button.innerHTML = "🌙";
+    }
 }
