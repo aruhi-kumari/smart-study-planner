@@ -1,23 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
 <body>
 
-<div class="container">
-    <h1>📚 Smart Study Planner</h1>
+    <!-- Dark / Light Mode Button -->
+    <button id="themeToggle" onclick="toggleTheme()">
+        🌙
+    </button>
 
-    <div class="input-box">
-        <input type="text" id="taskInput" placeholder="Enter your task">
-        <input type="date" id="taskDate">
-        <input type="time" id="taskTime">
-        <button onclick="addTask()">Add Task</button>
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Heading -->
+        <h1>📚 Smart Study Planner</h1>
+
+        <!-- Input Section -->
+        <div class="input-box">
+
+            <!-- Task Input -->
+            <input 
+                type="text"
+                id="taskInput"
+                placeholder="Enter your subject/task"
+            >
+
+            <!-- Date -->
+            <input 
+                type="date"
+                id="taskDate"
+            >
+
+            <!-- Time -->
+            <input 
+                type="time"
+                id="taskTime"
+            >
+
+            <!-- Priority -->
+            <select id="priority">
+
+                <option value="Normal">
+                    Normal
+                </option>
+
+                <option value="Important">
+                    Important
+                </option>
+
+            </select>
+
+            <!-- Add Task Button -->
+            <button onclick="addTask()">
+                Add Task
+            </button>
+
+        </div>
+
+        <!-- Task List -->
+        <ul id="taskList"></ul>
+
+        <!-- Finish Tasks Button -->
+        <button id="finishBtn" onclick="askStudyHours()">
+            I Have Added All Tasks
+        </button>
+
+        <!-- Smart Schedule Output -->
+        <div id="scheduleOutput"></div>
+
     </div>
 
-    <ul id="taskList"></ul>
+    <!-- Custom Study Hours Popup -->
+    <div id="studyPopup" class="popup">
+
+        <div class="popup-content">
+
+            <h2>📚 Study Hours</h2>
+
+            <p>
+                How many hours can you study today?
+            </p>
+
+            <input 
+                type="number"
+                id="studyHoursInput"
+                placeholder="Enter hours"
+            >
+
+            <button onclick="submitStudyHours()">
+                Generate Smart Schedule
+            </button>
+
+        </div>
+
+    </div>
+    <!-- Success Popup -->
+
+<div id="successPopup" class="success-popup">
+
+    <div class="success-content">
+
+        <h2>🎉 Schedule Generated!</h2>
+
+        <p>
+            Your smart study schedule is ready ✨
+        </p>
+
+        <button onclick="closeSuccessPopup()">
+            Awesome!
+        </button>
+
+    </div>
+
 </div>
 
-<select id="priority">
-    <option value="Normal">Normal</option>
-    <option value="Important">Important</option>
-</select>
-
-<script src="script.js"></script>
+    <!-- JavaScript File -->
+    <script src="javascript.js"></script>
 
 </body>
+
+</html>
