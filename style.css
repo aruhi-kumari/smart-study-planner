@@ -1,57 +1,491 @@
-body {
+body{
     font-family: Arial, sans-serif;
-    background: linear-gradient(to right, #4facfe, #00f2fe);
+    background: #dbeeff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
     margin: 0;
-    padding: 0;
+    padding: 40px 0;
+    transition: 0.3s;
 }
 
-.container {
-    width: 400px;
-    margin: 80px auto;
+/* Main Container */
+.container{
     background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    text-align: center;
+    width: 1000px;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+
+    min-height: 300px;
+    height: auto;
+
+    border: 2px solid rgba(255,255,255,0.4);
+
+    backdrop-filter: blur(10px);
+
+    transition: all 0.3s ease;
 }
 
-h1 {
+/* Heading */
+h1{
+    font-size: 40px;
+    font-weight: bold;
+    color: #2b3a67;
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+    letter-spacing: 1px;
+
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Theme Toggle Button */
+#themeToggle{
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: #222;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+
+    z-index: 1000;
+}
+
+#themeToggle:hover{
+    transform: scale(1.05);
+    background: #000;
+}
+
+/* Input Section */
+.input-box{
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
     margin-bottom: 20px;
 }
 
-.input-box input {
-    padding: 10px;
-    margin: 5px;
-    width: 85%;
-    border-radius: 6px;
+/* Inputs and Buttons */
+input,
+select,
+button{
+    padding: 12px;
+
+    border-radius: 12px;
+
     border: 1px solid #ccc;
+
+    font-size: 14px;
+
+    transition: all 0.3s ease;
 }
 
-button {
-    padding: 10px 20px;
-    margin-top: 10px;
-    background: #4facfe;
+/* Bigger Task Input */
+#taskInput{
+    flex: 2;
+}
+
+/* Input Focus */
+input:focus,
+select:focus{
+    outline: none;
+
+    border-color: #5b7cff;
+
+    box-shadow: 0 0 8px rgba(91,124,255,0.4);
+}
+
+/* General Button Styling */
+button{
+    background: #4a90e2;
+
     color: white;
+
     border: none;
-    border-radius: 6px;
+
     cursor: pointer;
-    transition: 0.3s;
 }
 
-button:hover {
-    background: #007bff;
+button:hover{
+    background: #357abd;
 }
 
-li {
+/* Task List */
+#taskList{
+    padding: 0;
+}
+
+/* Task Cards */
+li{
+    background: #eef3ff;
+
+    padding: 18px;
+
+    margin-top: 15px;
+
+    border-radius: 15px;
+
     list-style: none;
-    background: #f2f2f2;
-    margin: 10px 0;
-    padding: 10px;
-    border-radius: 6px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+li:hover{
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+}
+
+/* Important Task */
+.important{
+    border-left: 6px solid red;
+}
+
+/* Delete Cross */
+.delete-btn{
+    font-size: 22px;
+
+    font-weight: bold;
+
     cursor: pointer;
+
+    color: #555;
+
+    align-self: flex-start;
+
     transition: 0.3s;
 }
 
-li:hover {
-    background: #d9f0ff;
+.delete-btn:hover{
+    color: red;
+
+    transform: scale(1.2);
+}
+
+/* Finish Tasks Button */
+#finishBtn{
+    margin-top: 20px;
+
+    padding: 12px 22px;
+
+    background: #5b7cff;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    display: block;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    transition: 0.3s;
+}
+
+#finishBtn:hover{
+    background: #3f5ae0;
+
+    transform: scale(1.03);
+}
+
+/* Schedule Output */
+#scheduleOutput{
+    margin-top: 20px;
+
+    background: #eef3ff;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    line-height: 1.8;
+}
+
+/* POPUP BACKGROUND */
+.popup{
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.4);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 2000;
+}
+
+/* POPUP BOX */
+.popup-content{
+    background: white;
+
+    padding: 35px;
+
+    width: 350px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    animation: popupShow 0.3s ease;
+}
+
+/* Popup Heading */
+.popup-content h2{
+    color: #3f5ae0;
+
+    margin-bottom: 10px;
+}
+
+/* Popup Text */
+.popup-content p{
+    margin-bottom: 20px;
+
+    color: #555;
+}
+
+/* Popup Input */
+.popup-content input{
+    width: 90%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid #ccc;
+
+    margin-bottom: 20px;
+}
+
+/* Popup Button */
+.popup-content button{
+    background: #5b7cff;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.popup-content button:hover{
+    background: #3f5ae0;
+}
+
+/* Popup Animation */
+@keyframes popupShow{
+
+    from{
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* DARK MODE */
+.dark-mode{
+    background: #121826;
+
+    color: white;
+}
+
+/* Dark Container */
+.dark-mode .container{
+    background: #1c2333;
+
+    color: white;
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* Dark Heading */
+.dark-mode h1{
+    color: white;
+}
+
+/* Dark Inputs */
+.dark-mode input,
+.dark-mode select{
+    background: #2a344a;
+
+    color: white;
+
+    border: 1px solid #555;
+}
+
+/* Dark Task Cards */
+.dark-mode li{
+    background: #2a344a;
+
+    color: white;
+}
+
+/* Dark Schedule Output */
+.dark-mode #scheduleOutput{
+    background: #2a344a;
+
+    color: white;
+}
+
+/* Dark Theme Button */
+.dark-mode #themeToggle{
+    background: white;
+
+    color: black;
+}
+
+/* Dark Popup */
+.dark-mode .popup-content{
+    background: #1c2333;
+
+    color: white;
+}
+
+.dark-mode .popup-content p{
+    color: #ddd;
+}
+
+.dark-mode .popup-content input{
+    background: #2a344a;
+
+    color: white;
+
+    border: 1px solid #555;
+}
+/* SUCCESS POPUP */
+.success-popup{
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.4);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 3000;
+}
+
+/* SUCCESS BOX */
+.success-content{
+    background: linear-gradient(
+        135deg,
+        #6ea8ff,
+        #8fbcff
+    );
+
+    padding: 40px;
+
+    width: 360px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    color: white;
+
+    animation: celebration 0.5s ease;
+}
+
+/* Success Heading */
+.success-content h2{
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* Success Text */
+.success-content p{
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* Success Button */
+.success-content button{
+    background: white;
+
+    color: #4a5eff;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+/* Celebration Animation */
+@keyframes celebration{
+
+    0%{
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    70%{
+        transform: scale(1.08);
+    }
+
+    100%{
+        transform: scale(1);
+        opacity: 1;
+    }
 }
